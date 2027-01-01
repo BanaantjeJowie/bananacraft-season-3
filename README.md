@@ -18,6 +18,35 @@ Season 3 of **BananaCraft**, the private survival multiplayer server run by [Ban
 
 ---
 
+## 📸 Screenshots
+
+*Life on the server — shader screenshots from the crew.*
+
+<table>
+<tr>
+<td width="50%"><img src="assets/screenshots/elytra-flight.jpg" alt="Three players gliding on elytra toward a beacon beam above forested hills"><br><em>Elytra over the hills — the beacon beam as meeting point</em></td>
+<td width="50%"><img src="assets/screenshots/village-night.jpg" alt="Nighttime view of a medieval village with glowing windows and lanterns"><br><em>The village at night — terraced gardens and lantern light</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="assets/screenshots/village-path.jpg" alt="Stone-brick path winding through the village at night under a starry sky"><br><em>Stone paths and lanterns leading home</em></td>
+<td width="50%"><img src="assets/screenshots/base-courtyard.jpg" alt="Player with diamond armor beside chests at the base of a towering stone wall, sunken garden below"><br><em>The courtyard — chests, banners and the sunken garden</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="assets/screenshots/group-hillside.jpg" alt="Three players on a grassy hillside overlooking a tower complex and plains"><br><em>Surveying the neighborhood — the crew on the hillside</em></td>
+<td width="50%"><img src="assets/screenshots/council-room.jpg" alt="Four players seated around a long wooden table in a stone room"><br><em>Council in the war room — agenda: banana logistics</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="assets/screenshots/aurora.jpg" alt="Green aurora borealis over dark hills with lit windows of a settlement"><br><em>Aurora over the hills — night shift on the watchtower</em></td>
+<td width="50%"><img src="assets/screenshots/husk-ride.jpg" alt="First-person view of a husk riding a dark horse near a wooden house at night"><br><em>A husk rider crashes the party (RIP its axe habits)</em></td>
+</tr>
+<tr>
+<td width="50%"><img src="assets/screenshots/grave-dorianus.jpg" alt="Underground gravestone on a diamond block with a sign reading 'Hier rust onze geliefde Dorianus'"><br><em>R.I.P. Dorianus — <i>“Hier rust onze geliefde Dorianus”</i> · the Graves datapack at work</em></td>
+<td width="50%"><img src="assets/screenshots/end-portal-group.jpg" alt="Six players gathered in a mossy stone-brick End portal room, looking up at the camera"><br><em>The whole crew in the End portal room — that's the banner up top 👆</em></td>
+</tr>
+</table>
+
+---
+
 ## 🔗 Links
 
 | Service | Address | Notes |
@@ -136,8 +165,9 @@ To reproduce a server from this repo: copy each `*.example` file to its real nam
 ├── README.md                              ← you are here
 ├── .gitignore                             ← keeps secrets & runtime data out
 ├── assets/
-│   ├── banner.png                         ← this banner
-│   └── server-icon.png                    ← server-icon.png from the live server
+│   ├── banner.png                         ← this banner (end-portal-group shot + title)
+│   ├── server-icon.png                    ← server-icon.png from the live server
+│   └── screenshots/                       ← the 📸 gallery above (10 shots)
 ├── docs/
 │   ├── BACKUPS.md                         ← backup script documentation
 │   └── OPANEL.md                          ← OPanel setup & security notes
