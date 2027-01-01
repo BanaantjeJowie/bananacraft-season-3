@@ -10,7 +10,7 @@ const path = require("path");
 
 const app = express();
 
-const HOST = process.env.API_HOST || "192.168.0.225";
+const HOST = process.env.API_HOST || "127.0.0.1";
 const PORT = Number(process.env.API_PORT || 59594);
 const TOKEN = process.env.API_TOKEN;
 

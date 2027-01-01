@@ -51,15 +51,15 @@ Season 3 of **BananaCraft**, the private survival multiplayer server run by [Ban
 
 | Service | Address | Notes |
 |---|---|---|
-| 🗺️ **BlueMap (live 3D web map)** | `http://192.168.0.225:8100` | BlueMap 5.29, renders the whole world in 3D |
-| 🎮 **Minecraft server** | `192.168.0.225:25565` | Whitelist required, online-mode |
-| 🛠️ **OPanel (server admin panel)** | `http://192.168.0.225:7070` | Web UI + in-game panel — see [`docs/OPANEL.md`](docs/OPANEL.md); login key kept out of this repo |
-| 🌐 **Public status page** | `http://192.168.0.225:59600` | BANANACRAFT status + one-click server start (Turnstile-protected) — see [`docs/GATEWAYS.md`](docs/GATEWAYS.md) |
+| 🗺️ **BlueMap (live 3D web map)** | `http://<SERVER_IP>:8100` | BlueMap 5.29, renders the whole world in 3D |
+| 🎮 **Minecraft server** | `<SERVER_IP>:25565` | Whitelist required, online-mode |
+| 🛠️ **OPanel (server admin panel)** | `http://<SERVER_IP>:7070` | Web UI + in-game panel — see [`docs/OPANEL.md`](docs/OPANEL.md); login key kept out of this repo |
+| 🌐 **Public status page** | `http://<SERVER_IP>:59600` | BANANACRAFT status + one-click server start (Turnstile-protected) — see [`docs/GATEWAYS.md`](docs/GATEWAYS.md) |
 | 🎙️ **Voice chat** | UDP `24454` | Simple Voice Chat — clients need the mod |
 
 BlueMap project: [bluemap.dev](https://bluemap.dev) · [Modrinth](https://modrinth.com/mod/bluemap) · [GitHub](https://github.com/BlueMap-Minecraft/BlueMap)
 
-> The addresses above are LAN addresses of a homelab box. If a public URL/tunnel is added later, it will be listed here.
+> Addresses use the `<SERVER_IP>` placeholder — set it to your own LAN (or public/tunnel) address. The status page here runs LAN-only; no tunnel is published.
 
 ---
 

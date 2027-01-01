@@ -8,7 +8,7 @@ Installed version: **2.2.6** (build for MC 26.1).
 
 | Setting | Value |
 |---|---|
-| Web UI | `http://192.168.0.225:7070` (binds `0.0.0.0`) |
+| Web UI | `http://<SERVER_IP>:7070` (binds `0.0.0.0`) |
 | Login | `accessKey` + `salt` from `config/opanel.json` — **kept out of this repo** (`<OPANEL_ACCESS_KEY>` / `<OPANEL_SALT>` placeholders) |
 | MCDR socket | TCP `25576` (integration socket for the panel) |
 | Server restart delay | 10 seconds |

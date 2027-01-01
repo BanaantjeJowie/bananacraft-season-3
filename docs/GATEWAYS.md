@@ -6,7 +6,7 @@ status page that can start the server after a human check.
 
 ```
                         ┌────────────────────────────────────────────┐
-  browser (LAN) ───────▶│ C:\MinecraftPublic   0.0.0.0→192.168.0.225 │
+  browser (LAN) ───────▶│ C:\MinecraftPublic   0.0.0.0→<SERVER_IP> │
   "BANANACRAFT"         │ :59600  public status gateway              │
   status page           │  · helmet CSP · rate limits                │
                         │  · Cloudflare Turnstile on /api/start      │
@@ -102,7 +102,7 @@ bearer token to browsers and adds a Turnstile captcha + rate limits on top.
 
 | Key | Value on server | Secret? |
 |---|---|---|
-| `PUBLIC_HOST` / `PUBLIC_PORT` | `192.168.0.225` / `59600` | — |
+| `PUBLIC_HOST` / `PUBLIC_PORT` | `<SERVER_IP>` / `59600` | — |
 | `PRIVATE_API_URL` | `http://127.0.0.1:59594` | — |
 | `API_TOKEN` | `<API_TOKEN>` — **must equal** the API's token | ✅ |
 | `TURNSTILE_SITE_KEY` | `<TURNSTILE_SITE_KEY>` (public; also in `index.html`) | — |
@@ -117,7 +117,7 @@ bearer token to browsers and adds a Turnstile captcha + rate limits on top.
 - **No autostart** — no Windows service or scheduled task references them;
   they're started manually (`node index.js` / `node server.js`).
 - **No tunnel/reverse proxy found** (no cloudflared/nginx/caddy) — the public
-  gateway is currently LAN-only at `http://192.168.0.225:59600` despite its name.
+  gateway is currently LAN-only at `http://<SERVER_IP>:59600` despite its name.
 
 ## Reproducing
 

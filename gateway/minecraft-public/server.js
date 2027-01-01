@@ -8,7 +8,7 @@ const path = require("path");
 
 const app = express();
 
-const HOST = process.env.PUBLIC_HOST || "192.168.0.225";
+const HOST = process.env.PUBLIC_HOST || "0.0.0.0";
 const PORT = Number(process.env.PUBLIC_PORT || 59600);
 const API_URL = process.env.PRIVATE_API_URL;
 const API_TOKEN = process.env.API_TOKEN;
