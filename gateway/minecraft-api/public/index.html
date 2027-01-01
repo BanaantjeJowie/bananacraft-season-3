@@ -1,0 +1,136 @@
+
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minecraft Server Panel</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,Segoe UI,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#e8edf7;min-height:100vh}
+main{max-width:850px;margin:55px auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+h1{font-size:27px;margin:0}
+.muted{color:#9ca9bf}
+.panel{background:#141c30;border:1px solid #28334b;border-radius:16px;padding:24px;margin-top:22px}
+.status{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:650}
+.dot{width:12px;height:12px;border-radius:50%;background:#8290a8}
+.dot.online{background:#38d996}
+.dot.offline{background:#f2b84b}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+button{border:0;border-radius:9px;padding:12px 18px;font-weight:650;cursor:pointer;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.start{background:#16865f}.stop{background:#bd4654}.restart{background:#bd7b22}
+.secondary{background:#303d56}
+input{width:100%;margin-top:8px;background:#0b1020;color:white;border:1px solid #35415a;border-radius:8px;padding:12px}
+label{display:block;margin-top:18px}
+.message{margin-top:18px;white-space:pre-wrap;color:#bac8df}
+.small{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Minecraft Server</h1>
+    <p class="muted">SERVER-JOE · Fabric 26.3</p>
+  </div>
+  <button class="secondary" id="refresh">Ververs status</button>
+</header>
+
+<section class="panel">
+  <div class="status"><span id="dot" class="dot"></span><span id="status">Niet verbonden</span></div>
+  <p class="muted small" id="checked">Verbind met de lokale API.</p>
+  <div class="actions">
+    <button class="start" id="start">Start</button>
+    <button class="stop" id="stop">Stop</button>
+    <button class="restart" id="restart">Restart</button>
+  </div>
+  <div class="message" id="message" role="status"></div>
+</section>
+
+<section class="panel">
+  <h2>API-toegang</h2>
+  <p class="muted small">Voer je API-token in. Het token wordt alleen in deze browser opgeslagen.</p>
+  <label for="token">Bearer-token</label>
+  <input id="token" type="password" autocomplete="off" placeholder="API-token">
+  <div class="actions">
+    <button class="secondary" id="save">Token opslaan</button>
+    <button class="secondary" id="clear">Token wissen</button>
+  </div>
+</section>
+<p class="muted small">De bediening werkt alleen wanneer de API bereikbaar is. Stop en Restart onderbreken actieve spelers.</p>
+</main>
+<script>
+const API = `http://${location.hostname || "127.0.0.1"}:59594`;
+const $ = id => document.getElementById(id);
+$("token").value = sessionStorage.getItem("mcApiToken") || "";
+
+async function request(path, method = "GET") {
+  const token = $("token").value.trim();
+  if (!token) throw new Error("Vul eerst je API-token in.");
+  const response = await fetch(API + path, {
+    method,
+    headers: { "Authorization": "Bearer " + token }
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+  return data;
+}
+
+function showMessage(text) { $("message").textContent = text; }
+
+async function refreshStatus() {
+  try {
+    const data = await request("/status");
+    $("status").textContent = data.status === "online" ? "Online" : "Offline";
+    $("dot").className = "dot " + data.status;
+    $("checked").textContent = "Laatst gecontroleerd: " +
+      new Date(data.checkedAt).toLocaleString();
+  } catch (e) {
+    $("status").textContent = "Niet verbonden";
+    $("dot").className = "dot";
+    $("checked").textContent = "Controleer API en token.";
+    showMessage(e.message);
+  }
+}
+
+async function action(name, path) {
+  if (["stop", "restart"].includes(name) &&
+      !confirm(`${name === "stop" ? "Stop" : "Herstart"} de Minecraft-server? Spelers worden onderbroken.`)) return;
+
+  for (const id of ["start", "stop", "restart"]) $(id).disabled = true;
+  showMessage(`${name} wordt uitgevoerd…`);
+  try {
+    const data = await request(path, "POST");
+    showMessage(JSON.stringify(data, null, 2));
+    await refreshStatus();
+  } catch (e) {
+    showMessage("Actie mislukt: " + e.message);
+  } finally {
+    for (const id of ["start", "stop", "restart"]) $(id).disabled = false;
+  }
+}
+
+$("save").onclick = () => {
+  sessionStorage.setItem("mcApiToken", $("token").value.trim());
+  showMessage("Token opgeslagen voor deze browsersessie.");
+  refreshStatus();
+};
+$("clear").onclick = () => {
+  sessionStorage.removeItem("mcApiToken");
+  $("token").value = "";
+  showMessage("Token gewist.");
+  refreshStatus();
+};
+$("refresh").onclick = refreshStatus;
+$("start").onclick = () => action("start", "/start");
+$("stop").onclick = () => action("stop", "/stop");
+$("restart").onclick = () => action("restart", "/restart");
+
+refreshStatus();
+setInterval(refreshStatus, 15000);
+</script>
+</body>
+</html>

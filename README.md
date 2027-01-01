@@ -54,6 +54,7 @@ Season 3 of **BananaCraft**, the private survival multiplayer server run by [Ban
 | 🗺️ **BlueMap (live 3D web map)** | `http://192.168.0.225:8100` | BlueMap 5.29, renders the whole world in 3D |
 | 🎮 **Minecraft server** | `192.168.0.225:25565` | Whitelist required, online-mode |
 | 🛠️ **OPanel (server admin panel)** | `http://192.168.0.225:7070` | Web UI + in-game panel — see [`docs/OPANEL.md`](docs/OPANEL.md); login key kept out of this repo |
+| 🌐 **Public status page** | `http://192.168.0.225:59600` | BANANACRAFT status + one-click server start (Turnstile-protected) — see [`docs/GATEWAYS.md`](docs/GATEWAYS.md) |
 | 🎙️ **Voice chat** | UDP `24454` | Simple Voice Chat — clients need the mod |
 
 BlueMap project: [bluemap.dev](https://bluemap.dev) · [Modrinth](https://modrinth.com/mod/bluemap) · [GitHub](https://github.com/BlueMap-Minecraft/BlueMap)
@@ -88,6 +89,8 @@ BlueMap project: [bluemap.dev](https://bluemap.dev) · [Modrinth](https://modrin
 | 7070 | TCP | OPanel web UI |
 | 8100 | TCP | BlueMap web map |
 | 24454 | UDP | Simple Voice Chat |
+| 59594 | TCP | Management API — **loopback only** (`127.0.0.1`, not LAN-reachable) |
+| 59600 | TCP | Public status gateway (LAN; Turnstile-protected start) |
 
 ---
 
@@ -152,6 +155,8 @@ Installed in `world/datapacks/`. Mostly from [vanillatweaks.net](https://vanilla
 | Discord bot token | `config/discord-mc-chat.json` | `<DISCORD_BOT_TOKEN>` in `config/discord-mc-chat.json.example` |
 | Discord channel IDs | `config/discord-mc-chat.json` | `<DISCORD_*_CHANNEL_ID>` |
 | OPanel access key + salt | `config/opanel.json` | `<OPANEL_ACCESS_KEY>` / `<OPANEL_SALT>` in `config/opanel.json.example` |
+| Management API bearer token | `C:\MinecraftAPI\.env` + `C:\MinecraftPublic\.env` | `<API_TOKEN>` in [`gateway/*/.env.example`](docs/GATEWAYS.md) |
+| Turnstile site key + secret | `C:\MinecraftPublic\.env` + `public/index.html` | `<TURNSTILE_SITE_KEY>` / `<TURNSTILE_SECRET>` |
 
 Also gitignored (private player/runtime data): `world/`, `logs/`, `libraries/`, `versions/`, `opanel/`, `ops.json`, `whitelist.json`, `usercache.json`, `banned-*.json`, LuckPerms data, `*.zip` archives.
 
@@ -170,7 +175,19 @@ To reproduce a server from this repo: copy each `*.example` file to its real nam
 │   └── screenshots/                       ← the 📸 gallery above (10 shots)
 ├── docs/
 │   ├── BACKUPS.md                         ← backup script documentation
+│   ├── GATEWAYS.md                        ← C:\MinecraftAPI + C:\MinecraftPublic control gateways
 │   └── OPANEL.md                          ← OPanel setup & security notes
+├── gateway/
+│   ├── minecraft-api/                     ← private management API (loopback, Bearer + RCON)
+│   │   ├── index.js
+│   │   ├── package.json / package-lock.json
+│   │   ├── .env.example                   ← sanitized config template
+│   │   └── public/index.html              ← local admin panel UI
+│   └── minecraft-public/                  ← public status gateway (Turnstile + rate limits)
+│       ├── server.js
+│       ├── package.json / package-lock.json
+│       ├── .env.example                   ← sanitized config template
+│       └── public/                        ← status page UI (backgrounds/ gitignored)
 ├── scripts/
 │   ├── backup.bat                         ← quick robocopy snapshot (sanitized)
 │   └── mc-backupscript.ps1                ← RCON-aware 7z backup, 7-day retention (sanitized)

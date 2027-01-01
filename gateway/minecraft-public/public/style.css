@@ -1,0 +1,228 @@
+@import url('https://fontlibrary.org//face/minecraftia');
+
+:root {
+  color-scheme: dark;
+  --pixel-font: 'MinecraftiaRegular', 'Courier New', monospace;
+  --text: #f5f7f1;
+  --muted: #c6cfbf;
+  --panel: rgba(17, 23, 16, .88);
+  --fade-duration: 1.8s;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; min-height: 100%; }
+html { background: #10140f; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--pixel-font);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* Slightly zoomed image, panning from right to left. */
+.background-layer {
+  position: fixed;
+  inset: -5%;
+  z-index: -2;
+  opacity: 0;
+  background-color: #10140f;
+  background-size: 125% 125%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.04) translateX(0);
+  transition: opacity var(--fade-duration, 1.8s) ease-in-out;
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+.background-layer.is-visible { opacity: 1; }
+.background-layer.is-panning {
+  animation: pan-right-to-left var(--pan-duration, 24000ms) linear forwards;
+}
+@keyframes pan-right-to-left {
+  from { transform: scale(1.04) translateX(3%); }
+  to   { transform: scale(1.04) translateX(-3%); }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 12, 8, .30), rgba(8, 12, 8, .06) 50%, rgba(8, 12, 8, .30)),
+    linear-gradient(0deg, rgba(7, 10, 7, .42), rgba(7, 10, 7, .12) 65%, rgba(7, 10, 7, .24));
+}
+
+/* Compact centered status panel. */
+.card {
+  display: block;
+  width: 390px !important;
+  max-width: calc(100vw - 32px);
+  min-width: 0;
+  margin: auto;
+  padding: 18px 20px 14px;
+  position: relative;
+  z-index: 1;
+  border: 2px solid #7f8a77;
+  border-right-color: #292929;
+  border-bottom-color: #292929;
+  border-radius: 0;
+  background: var(--panel);
+  box-shadow: 0 0 0 2px rgba(0,0,0,.55), 0 14px 42px rgba(0,0,0,.42);
+  backdrop-filter: blur(4px);
+}
+
+.brand {
+  margin: 0 0 5px;
+  color: #a9df75;
+  font-size: 10px;
+  text-align: center;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 0 #263b1d;
+}
+.brand span { color: #f4f4e8; }
+
+h1 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: center;
+  text-shadow: 2px 2px 0 #222;
+}
+
+.status-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 10px;
+  margin: 14px 0 10px;
+  border: 2px solid #666f60;
+  border-top-color: #292929;
+  border-left-color: #292929;
+  background: rgba(7, 10, 7, .65);
+  text-align: left;
+}
+
+.dot {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-radius: 0;
+  background: #b8b8b8;
+  box-shadow: 0 0 8px currentColor;
+}
+.dot.online { color: #70e34d; background: #70e34d; }
+.dot.offline { color: #ffba43; background: #ffba43; }
+.dot.unknown { color: #b8b8b8; background: #b8b8b8; }
+
+#status { display: block; font-size: 13px; letter-spacing: .3px; }
+#dot.online + .status-copy #status { color: #8de568; }
+#dot.offline + .status-copy #status { color: #ffcb67; }
+#players { margin: 2px 0 0; color: var(--muted); font-size: 9px; }
+
+#start-area { text-align: center; }
+#start-area > p { margin: 8px 0; color: var(--muted); font-size: 9px; }
+.cf-turnstile { display: flex; justify-content: center; max-width: 100%; overflow: hidden; }
+
+button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: 2px solid #a5d987;
+  border-right-color: #315b24;
+  border-bottom-color: #315b24;
+  border-radius: 0;
+  background: linear-gradient(#70b747, #4e8c2e);
+  color: #fff;
+  font-family: var(--pixel-font);
+  font-size: 10px;
+  line-height: 1.8;
+  text-shadow: 2px 2px 0 #315323;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.12), 0 3px 0 #1f3518;
+}
+button:hover:not(:disabled) { filter: brightness(1.12); }
+button:active:not(:disabled) { transform: translateY(2px); }
+button:disabled { opacity: .48; cursor: not-allowed; filter: grayscale(.4); }
+
+#message {
+  min-height: 1.8em;
+  margin: 8px 0 0;
+  color: #f5d68b;
+  font-size: 9px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important; }
+
+@media (max-width: 480px) {
+  body { padding: 16px; }
+  .card { width: 360px !important; max-width: calc(100vw - 32px); padding: 16px 14px 12px; }
+  .background-layer { inset: -8%; background-size: 145% 125%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-layer { transition: opacity .5s linear; }
+  .background-layer.is-panning { animation-duration: 1ms; }
+}
+
+
+/* Small fixed toggle; the background animation continues while the panel is hidden. */
+.panel-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: auto;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 8px 10px;
+  border: 2px solid #a5d987;
+  border-right-color: #315b24;
+  border-bottom-color: #315b24;
+  background: rgba(17, 23, 16, .9);
+  color: #f5f7f1;
+  font-size: 9px;
+  line-height: 1.6;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .5);
+}
+
+.panel-toggle:hover { filter: brightness(1.15); }
+
+#status-panel {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+body.panel-hidden #status-panel {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .panel-toggle {
+    top: 10px;
+    right: 10px;
+    padding: 7px 8px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #status-panel { transition: none; }
+}

@@ -45,3 +45,10 @@ config/opanel.json
 secrets*
 credentials*
 token*
+
+# ...but sanitized .example templates ARE committed
+!.env.example
+
+# Gateway apps (C:\MinecraftAPI, C:\MinecraftPublic)
+node_modules/
+gateway/minecraft-public/public/backgrounds/

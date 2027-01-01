@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10140f">
+  <title>Bananacraft — Serverstatus</title>
+  <link rel="stylesheet" href="/style.css?v=4">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="/app.js?v=4" defer></script>
+</head>
+<body>
+  <button id="panel-toggle" class="panel-toggle" type="button"
+          aria-pressed="false" aria-label="Statuspaneel verbergen"
+          title="Statuspaneel verbergen">PANEEL VERBERGEN</button>
+
+  <main class="card" id="status-panel">
+    <div class="brand">BANANA<span>CRAFT</span></div>
+    <h1>SERVERSTATUS</h1>
+
+    <section class="status-box" aria-live="polite">
+      <span id="dot" class="dot unknown" aria-hidden="true"></span>
+      <div class="status-copy">
+        <strong id="status">LADEN…</strong>
+        <p id="players">— SPELERS</p>
+      </div>
+    </section>
+
+    <div id="start-area" hidden>
+      <p>SERVER OFFLINE</p>
+      <div class="cf-turnstile"
+           data-sitekey="<TURNSTILE_SITE_KEY>"
+           data-theme="dark"
+           data-action="start_server"
+           data-callback="turnstileCallback"></div>
+      <button id="start" disabled>SERVER STARTEN</button>
+    </div>
+
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
