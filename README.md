@@ -24,10 +24,10 @@ Season 3 of **BananaCraft**, the private survival multiplayer server run by [Ban
 |---|---|---|
 | 🗺️ **BlueMap (live 3D web map)** | `http://192.168.0.225:8100` | BlueMap 5.29, renders the whole world in 3D |
 | 🎮 **Minecraft server** | `192.168.0.225:25565` | Whitelist required, online-mode |
-| 🛠️ **OPanel (server admin panel)** | `http://192.168.0.225:7070` | Web UI + in-game panel; login key kept out of this repo |
+| 🛠️ **OPanel (server admin panel)** | `http://192.168.0.225:7070` | Web UI + in-game panel — see [`docs/OPANEL.md`](docs/OPANEL.md); login key kept out of this repo |
 | 🎙️ **Voice chat** | UDP `24454` | Simple Voice Chat — clients need the mod |
 
-BlueMap project: [bluemap.dev](https://bluemap.dev) · [Modrinth](https://modrinth.com/mod/bluemap) · [GitHub](https://github.com/BlueColored/BlueMap)
+BlueMap project: [bluemap.dev](https://bluemap.dev) · [Modrinth](https://modrinth.com/mod/bluemap) · [GitHub](https://github.com/BlueMap-Minecraft/BlueMap)
 
 > The addresses above are LAN addresses of a homelab box. If a public URL/tunnel is added later, it will be listed here.
 
@@ -47,7 +47,7 @@ BlueMap project: [bluemap.dev](https://bluemap.dev) · [Modrinth](https://modrin
 | Distances | View 32 chunks · simulation 16 chunks |
 | Access | Whitelist **on**, online-mode, secure profiles enforced |
 | World | `world` — pregenerated with Chunky: square radius 1000 (16,079 chunks) |
-| Backups | Scheduled backup scripts on the host (see `MC-backupscript` on the server) |
+| Backups | [`docs/BACKUPS.md`](docs/BACKUPS.md) — RCON-aware 7-Zip snapshots, 7-day retention (scripts in `scripts/`, sanitized) |
 
 ### Ports
 
@@ -138,6 +138,12 @@ To reproduce a server from this repo: copy each `*.example` file to its real nam
 ├── assets/
 │   ├── banner.png                         ← this banner
 │   └── server-icon.png                    ← server-icon.png from the live server
+├── docs/
+│   ├── BACKUPS.md                         ← backup script documentation
+│   └── OPANEL.md                          ← OPanel setup & security notes
+├── scripts/
+│   ├── backup.bat                         ← quick robocopy snapshot (sanitized)
+│   └── mc-backupscript.ps1                ← RCON-aware 7z backup, 7-day retention (sanitized)
 ├── server/
 │   ├── server.properties.example          ← sanitized server config (placeholders)
 │   └── start.bat                          ← JVM launch command (Aikar's flags, 16G heap)
