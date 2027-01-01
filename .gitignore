@@ -1,0 +1,47 @@
+# Sensitive data & private runtime state — NEVER commit these
+
+# Player & server state (names/UUIDs)
+ops.json
+whitelist.json
+usercache.json
+banned-ips.json
+banned-players.json
+
+# World data & logs
+world/
+logs/
+crash-reports/
+*.log
+
+# Engine & runtime binaries
+libraries/
+versions/
+.fabric/
+*.jar
+
+# OPanel runtime (access keys, monitor history DB, activity logs)
+opanel/
+
+# Permissions data (player UUIDs / names)
+luckperms/
+config/luckperms/
+mods/luckperms/
+
+# Discord bridge secrets & backups
+config/discord-mc-chat-backup.json
+
+# Real config files that contain credentials on the live server.
+# Sanitized placeholder versions live next to them as *.example
+server.properties
+config/discord-mc-chat.json
+config/opanel.json
+
+# Archives, env files, keys, credentials
+*.zip
+.env
+.env.*
+*.key
+*.pem
+secrets*
+credentials*
+token*
